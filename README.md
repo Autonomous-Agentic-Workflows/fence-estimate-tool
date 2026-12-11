@@ -63,7 +63,7 @@ Health check endpoint for Cloud Run.
 
 ```bash
 # Clone the repo
-git clone https://github.com/conor-ops/fence-estimate-tool.git
+git clone https://github.com/Autonomous-Agentic-Workflows/fence-estimate-tool.git
 cd fence-estimate-tool
 
 # Create virtualenv and install deps
@@ -156,6 +156,19 @@ curl -X POST <DEPLOYED_URL>/estimate \
 
 ---
 
+## Tests
+
+Smoke tests for `/info` and `/estimate` live in `tests/test_smoke.py`. They stub `litellm`, so they need no Google Cloud credentials and never call Vertex AI or Gemini.
+
+```bash
+pip install fastapi==0.115.0 uvicorn==0.30.6 pydantic==2.9.2 jinja2==3.1.6 pytest httpx
+pytest -q
+```
+
+That is the dependency set the `Pytest` workflow installs (`.github/workflows/pytest.yml`, Python 3.12). It leaves out `litellm` on purpose. `pytest.ini` sets `pythonpath = .` and `testpaths = tests`. Not re-run while writing this section (unverified).
+
+Other CI: the `Requirements` workflow installs the full `requirements.txt` on Python 3.12 and smoke-imports `fastapi`, `uvicorn`, `litellm`, `pydantic`, and `jinja2`. The App Pipeline now calls the in-repo `.github/workflows/central-ci-local.yml` instead of the private `central-actions` workflow.
+
 ## Tech Stack
 
 | Component | Technology |
@@ -163,7 +176,7 @@ curl -X POST <DEPLOYED_URL>/estimate \
 | Web framework | FastAPI + Uvicorn |
 | AI model | Gemini 2.5 Flash (Vertex AI) |
 | LLM client | litellm |
-| Validation | Pydantic v2 |
+| Validation | Pydantic v2 (`pydantic==2.14.4` in `requirements.txt`, raised in PR #11 so `litellm` resolves) |
 | Deployment | Google Cloud Run |
 | Container | Python 3.11-slim |
 
