@@ -95,12 +95,18 @@ def test_estimate_vertex_path_loads_google_auth_and_builds_request():
     _auth_calls["scopes"] = None
     _sent.clear()
 
+    # litellm uses VERTEXAI_LOCATION when vertex_location is omitted. Pass a
+    # different value from main so the URL proves /estimate sent the argument.
+    passed_location = "europe-west4"
+    fallback_location = "europe-west1"
     with (
         patch("google.auth.default", _offline_default),
         patch.object(httpx.Client, "send", _fake_send),
         patch("socket.create_connection", _block_network),
         patch("socket.getaddrinfo", _block_network),
         patch.object(socket.socket, "connect", _block_network),
+        patch.object(main, "VERTEXAI_LOCATION", passed_location),
+        patch.dict(os.environ, {"VERTEXAI_LOCATION": fallback_location}),
     ):
         response = client.post(
             "/estimate",
@@ -122,11 +128,11 @@ def test_estimate_vertex_path_loads_google_auth_and_builds_request():
     request = _sent[0]
     url = str(request.url)
     project = main.GOOGLE_CLOUD_PROJECT
-    location = main.VERTEXAI_LOCATION
     assert url == (
-        f"https://{location}-aiplatform.googleapis.com/v1/projects/{project}"
-        f"/locations/{location}/publishers/google/models/gemini-2.5-flash:generateContent"
+        f"https://{passed_location}-aiplatform.googleapis.com/v1/projects/{project}"
+        f"/locations/{passed_location}/publishers/google/models/gemini-2.5-flash:generateContent"
     )
+    assert fallback_location not in url
     assert request.headers["authorization"] == f"Bearer {_TOKEN}"
 
     body = request.content.decode()
