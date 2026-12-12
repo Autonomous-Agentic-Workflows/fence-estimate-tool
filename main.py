@@ -97,7 +97,7 @@ def extract_json(text: str) -> Dict[str, Any]:
 @app.get("/", response_class=HTMLResponse)
 async def root(request: Request):
     """Serve the interactive landing page."""
-    return templates.TemplateResponse("index.html", {"request": request})
+    return templates.TemplateResponse(request, "index.html")
 
 
 @app.get("/info")
