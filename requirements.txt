@@ -3,3 +3,5 @@ uvicorn==0.30.6
 litellm==1.93.2
 pydantic==2.14.4
 jinja2==3.1.6
+# Vertex Gemini auth for litellm.completion. litellm does not depend on this package.
+google-auth==2.63.5
