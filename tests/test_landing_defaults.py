@@ -52,3 +52,4 @@ def test_pages_action_links_target_readme_sections():
     assert "autonomous-agentic-workflows.github.io" not in js  # hostname check is runtime
     assert "fence-estimate-tool#api" in js
     assert "fence-estimate-tool#get-health" in js
+    assert '.endsWith(".github.io")' in js

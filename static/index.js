@@ -1,5 +1,5 @@
 function configureActionLinks() {
-  const onGitHubPages = location.hostname.endsWith("github.io");
+  const onGitHubPages = location.hostname.endsWith(".github.io");
   const docsLink = document.getElementById("docsLink");
   const healthLink = document.getElementById("healthLink");
   if (!docsLink || !healthLink) {
