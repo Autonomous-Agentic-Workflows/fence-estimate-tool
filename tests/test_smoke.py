@@ -29,6 +29,20 @@ SAMPLE_ESTIMATE = {
 }
 
 
+def test_root_serves_landing_with_relative_asset_paths():
+    response = client.get("/")
+    assert response.status_code == 200
+    body = response.text
+    assert 'href="../static/index.css"' in body
+    assert 'src="../static/index.js"' in body
+    assert 'id="postsValue">17</strong>' in body
+
+
+def test_fastapi_docs_and_health_endpoints():
+    assert client.get("/docs").status_code == 200
+    assert client.get("/health").status_code == 200
+
+
 def test_info_returns_ok_status():
     response = client.get("/info")
     assert response.status_code == 200
