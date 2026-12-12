@@ -22,4 +22,4 @@ jobs:
       - name: Install requirements
         run: pip install -r requirements.txt
       - name: Smoke import
-        run: python -c "import fastapi, uvicorn, litellm, pydantic, jinja2; print('pydantic', pydantic.VERSION)"
+        run: python -c "import fastapi, uvicorn, litellm, pydantic, jinja2, google.auth; print('pydantic', pydantic.VERSION); print('google-auth', google.auth.__version__)"

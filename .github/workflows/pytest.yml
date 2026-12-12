@@ -30,6 +30,11 @@ jobs:
           python -m pip install --upgrade pip
           pip install fastapi==0.115.0 uvicorn==0.30.6 pydantic==2.9.2 jinja2==3.1.6 pytest httpx
 
+      - name: Install application requirements
+        # tests/test_vertex_auth.py imports real litellm plus google-auth.
+        # Separate step so the smoke-test pin line above can change on its own.
+        run: pip install -r requirements.txt
+
       - name: Run smoke tests
         run: pytest -q
         env:
@@ -37,3 +42,4 @@ jobs:
           GOOGLE_APPLICATION_CREDENTIALS: ""
           GOOGLE_CLOUD_PROJECT: "test-project"
           VERTEXAI_LOCATION: "us-central1"
+          LITELLM_LOCAL_MODEL_COST_MAP: "True"
