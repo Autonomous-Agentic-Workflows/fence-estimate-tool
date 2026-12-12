@@ -1,3 +1,19 @@
+function configureActionLinks() {
+  const onGitHubPages = location.hostname.endsWith(".github.io");
+  const docsLink = document.getElementById("docsLink");
+  const healthLink = document.getElementById("healthLink");
+  if (!docsLink || !healthLink) {
+    return;
+  }
+  if (onGitHubPages) {
+    const repoApi =
+      "https://github.com/Autonomous-Agentic-Workflows/fence-estimate-tool#api";
+    docsLink.href = repoApi;
+    healthLink.href =
+      "https://github.com/Autonomous-Agentic-Workflows/fence-estimate-tool#get-health";
+  }
+}
+
 const length = document.getElementById("length");
 const height = document.getElementById("height");
 const gates = document.getElementById("gates");
@@ -41,4 +57,5 @@ function update() {
 });
 terrain.addEventListener("change", update);
 
+configureActionLinks();
 update();
